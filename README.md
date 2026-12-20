@@ -12,6 +12,8 @@
 どの設備が法定点検の対象になるかの判定、点検の結果の良し悪しの判定、報告書の作成と提出はしません（記録の台帳に徹します）。
 
 - MIT License / 株式会社エクスブリッジ
+- デモ: https://proto.exbridge.jp/khoutei/
+- 導入版（kappstore）: https://kappstore.exbridge.jp/app.php?id=72da437104c8ba49
 - デモ: https://proto.exbridge.jp/khoutei/ （架空の中規模ビルと工場。訪問した人ごとに別のデータベースで、2 日で消えます）
 - 置き方: [docs/01_setup.md](docs/01_setup.md)
 - AI（Claude などから読む MCP）: [docs/02_ai_mcp.md](docs/02_ai_mcp.md)
