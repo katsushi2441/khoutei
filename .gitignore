@@ -1,0 +1,6 @@
+outputs/
+*.sqlite
+khoutei_data/
+public/khoutei_config.php
+__pycache__/
+.env

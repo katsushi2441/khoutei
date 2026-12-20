@@ -1,0 +1,9 @@
+<?php
+/** Kurage 法定点検台帳 の設定。このファイルを khoutei_config.php という名前で、khoutei.php と同じ場所に置く。 */
+define('KH_ORG_NAME', '株式会社サンプル 総務部');           // 画面と印刷に出す会社の名前
+define('KH_PASS', 'ここを長い合言葉に変える');              // 入る合言葉（空のままでは入れない）
+
+// AI（MCP）の窓口。空なら窓口は閉じている（docs/02_ai_mcp.md）
+define('KH_API_TOKEN', '');
+// 写真・PDF の1ファイルの上限（MB）。サーバーの upload_max_filesize・post_max_size もこれ以上にする
+// define('KH_UPLOAD_MB', 10);
