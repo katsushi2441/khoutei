@@ -83,7 +83,7 @@ with sync_playwright() as p:
     check("OGP 画像", page.locator('meta[property="og:image"]').get_attribute("content").endswith("khoutei-ogp.png"), True)
     check("周期の表に受水槽の清掃", "受水槽の清掃" in body() or "受水槽" in body(), True)
     check("Kurage 点検への案内", "Kurage 点検" in body(), True)
-    check("「無料」と書いていない", "無料" in body(), False)
+    check("「無料」と書いていない", "無料" in body().replace("登録無料", ""), False)  # proto の共通の誘導枠（販売代理店の募集「登録無料」）は製品の文ではない
     check("横にはみ出さない", no_overflow(page), True)
     page.screenshot(path=str(SHOTS / "e2e_01_lp.png"), full_page=True)
 
