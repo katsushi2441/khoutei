@@ -165,6 +165,8 @@ check("第35条：一月以内ごとに一回（crane_tsuki 1か月）", has("cr
 check("第38条：自主検査と点検（第36条を除く）の結果を三年間保存", has("crane", "38", "第三十六条の点検を除く", "三年間保存しなければならない") and K["crane_nen"]["keep"] == 3)
 check("第10条：クレーン検査証の有効期間は二年（crane_kensashou 24か月）", has("crane", "10", "クレーン検査証の有効期間は、二年とする") and every("crane_kensashou") == [24, "m"])
 check("第43条：性能検査の結果で二年未満又は二年を超え三年以内", has("crane", "43", "二年未満又は二年を超え三年以内の期間を定めて有効期間を更新することができる"))
+check("第40条：クレーンの性能検査は各部分の構造及び機能の点検と荷重試験（crane_kensashou の根拠）", has("crane", "40", "性能検査においては", "荷重試験を行うものとする") and "第40条" in K["crane_kensashou"]["basis"])
+check("第81条：移動式クレーンの性能検査は各部分の構造及び機能の点検と荷重試験（mcrane_kensashou の根拠）", has("crane", "81", "性能検査においては", "荷重試験を行なうものとする") and "第81条" in K["mcrane_kensashou"]["basis"])
 check("第76条：移動式クレーン 一年以内ごとに一回（mcrane_nen 12か月）", has("crane", "76", "設置した後、一年以内ごとに一回、定期に", p=1) and every("mcrane_nen") == [12, "m"])
 check("第77条：一月以内ごとに一回（mcrane_tsuki 1か月）", has("crane", "77", "一月以内ごとに一回、定期に", p=1) and every("mcrane_tsuki") == [1, "m"])
 check("第79条：三年間保存", has("crane", "79", "三年間保存しなければならない") and K["mcrane_nen"]["keep"] == 3)
