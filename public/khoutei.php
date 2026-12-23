@@ -456,7 +456,9 @@ function kh_foot(): void
 }
 function kh_csrf(): string { if (empty($_SESSION['kh_csrf'])) $_SESSION['kh_csrf'] = bin2hex(random_bytes(16)); return '<input type="hidden" name="csrf" value="' . h($_SESSION['kh_csrf']) . '">'; }
 function kh_csrf_ok(): bool { return isset($_SESSION['kh_csrf'], $_POST['csrf']) && hash_equals((string)$_SESSION['kh_csrf'], (string)$_POST['csrf']); }
-function kh_in(): bool { return KH_DEMO || !empty($_SESSION['kh_in']); }
+/* 入った印は、置いた場所と合言葉に結び付ける（同じドメインに2つ置いても、片方の印でもう片方に入れない。合言葉を変えると前の印は使えない） */
+function kh_sess_key(): string { return hash('sha256', __DIR__ . "\0" . (string)KH_PASS); }
+function kh_in(): bool { return KH_DEMO || (KH_PASS !== '' && hash_equals(kh_sess_key(), (string)($_SESSION['kh_in'] ?? ''))); }
 function kh_post(): bool { return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'; }
 function kh_go(string $url): void { header('Location: ' . $url); }
 function kh_404(string $why = '見つかりません'): void { http_response_code(404); kh_head($why . '｜' . KH_NAME); kh_top(''); echo '<div class="card"><h1>' . h($why) . '</h1><a class="btn" href="' . h(kh_u()) . '">はじめの画面へ</a></div>'; kh_foot(); }
@@ -516,6 +518,7 @@ function kh_read(array $spec, array $src): array
 
 /* ================= 入口 ================= */
 if (PHP_SAPI !== 'cli' || getenv('KH_WEB_TEST')) {
+    session_set_cookie_params(array('lifetime' => 0, 'path' => rtrim(str_replace('\\', '/', dirname(kh_self())), '/') . '/', 'secure' => kh_https(), 'httponly' => true, 'samesite' => 'Lax'));
     session_name('khoutei'); session_start();
     $p = (string)($_GET['p'] ?? '');
     if (($_GET['api'] ?? '') === 'mcp') { kh_api_mcp(); exit; }
@@ -551,7 +554,7 @@ function kh_page_login(): void
 {
     $err = '';
     if (kh_post()) {
-        if (KH_PASS !== '' && hash_equals((string)KH_PASS, (string)($_POST['pass'] ?? ''))) { session_regenerate_id(true); $_SESSION['kh_in'] = 1; kh_go(kh_u()); return; }
+        if (KH_PASS !== '' && hash_equals((string)KH_PASS, (string)($_POST['pass'] ?? ''))) { session_regenerate_id(true); $_SESSION['kh_in'] = kh_sess_key(); kh_go(kh_u()); return; }
         $err = KH_PASS === '' ? '合言葉（KH_PASS）が設定されていません。khoutei_config.php に書いてください。' : '合言葉が違います。';
         usleep(600000);
     }
